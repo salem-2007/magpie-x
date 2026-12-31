@@ -47,11 +47,12 @@
   $('refresh').onclick = load;
   $('credentials').onsubmit = async event => {
     event.preventDefault();
-    const form = new FormData(event.currentTarget);
+    const formEl = event.currentTarget;
+    const form = new FormData(formEl);
     $('credential-result').textContent = '正在保存…';
     try {
       const result = await request('/api/credentials', {auth_token:form.get('auth_token'),ct0:form.get('ct0')});
-      event.currentTarget.reset();
+      formEl.reset();
       $('credential-result').textContent = `已配置：auth_token ${result.credentials.authToken}，ct0 ${result.credentials.ct0}`;
       await load();
     } catch (error) {
