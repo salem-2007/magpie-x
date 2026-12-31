@@ -340,7 +340,7 @@ async function routeRequest(request) {
 // 只放行 null / magpie 自身 / 本机来源。
 async function handleRequest(request) {
   const origin = request.headers.get('origin') || '';
-  const allowed = origin === 'null' || /^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(origin);
+  const allowed = origin === 'null' || origin.startsWith('chrome-extension://') || /^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(origin);
   const cors = allowed ? {
     'access-control-allow-origin': origin,
     'access-control-allow-methods': 'GET, POST, OPTIONS',

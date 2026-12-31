@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "magpie-x 一键登录",
+  "version": "1.0.0",
+  "description": "把已登录 X 的 Cookie 一键授权给本机 magpie-x 插件（免费 Cookie 路线全部功能）",
+  "permissions": ["cookies"],
+  "host_permissions": ["https://x.com/*", "http://127.0.0.1:34772/*"],
+  "action": {"default_popup": "popup.html", "default_title": "magpie-x 一键登录"}
+}
