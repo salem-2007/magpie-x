@@ -1,0 +1,100 @@
+/* 对齐 magpie 本体：全部使用 bridge 注入的 --magpie-* 主题令牌，
+   跟随 magpie 的明/暗主题；括号内是 magpie 暗色令牌的兜底值。 */
+:root{
+  --bg:var(--magpie-bg,#1a1a1e);
+  --card:var(--magpie-card,#232327);
+  --pane:var(--magpie-pane,var(--card));
+  --fg:var(--magpie-fg,#ededf1);
+  --fg-2:var(--magpie-fg-2,#b9b9c1);
+  --muted:var(--magpie-muted,#9c9ca6);
+  --faint:var(--magpie-faint,#90909a);
+  --line:var(--magpie-line,#333339);
+  --accent:var(--magpie-accent,#a5b4fc);
+  --accent-soft:var(--magpie-accent-soft,#2b2c47);
+  --accent-fg:var(--magpie-accent-fg,#14142a);
+  --green:var(--magpie-green,#6fd99b);
+  --red:var(--magpie-red,#f28b82);
+  --font:var(--magpie-font,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif);
+  --code:var(--magpie-code,ui-monospace,"SF Mono",Menlo,Consolas,monospace);
+  font:13.5px/1.55 var(--font);
+  color:var(--fg);
+}
+*{box-sizing:border-box}
+body{margin:0;padding:20px 22px 28px;background:transparent}
+main{max-width:960px;margin:auto}
+h1{margin:0;font-size:17px;font-weight:650}
+h2{margin:0 0 8px;font-size:14.5px;font-weight:650}
+p{margin:4px 0}
+.muted{color:var(--muted);font-size:12.5px}
+
+/* header */
+header{display:flex;align-items:center;gap:12px;margin:2px 0 16px}
+.mark{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;
+  background:var(--accent-soft);color:var(--accent)}
+.mark svg{width:18px;height:18px}
+.head-text{margin-right:auto;min-width:0}
+.head-text p{color:var(--muted);font-size:12.5px;margin:1px 0 0}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.card{padding:16px 18px;margin-bottom:14px;border:1px solid var(--line);
+  border-radius:14px;background:var(--card)}
+.card-head{display:flex;align-items:baseline;gap:10px}
+.card-head .note{margin-left:auto;font-size:12px;color:var(--faint)}
+.status{font-weight:600;margin:6px 0 2px;overflow-wrap:anywhere}
+.status.ok{color:var(--green)}
+.status.bad{color:var(--red)}
+.endpoint{margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.endpoint span{display:block;font-size:11px;color:var(--faint);margin-bottom:3px}
+.endpoint code{font-family:var(--code);font-size:12.5px;color:var(--fg-2);overflow-wrap:anywhere}
+
+/* buttons: magpie 的 pill 按钮 */
+.btn{padding:7px 14px;border:1px solid var(--line);border-radius:999px;
+  background:var(--pane);color:var(--fg);font:inherit;font-size:13px;font-weight:550;
+  cursor:pointer;white-space:nowrap;transition:background .12s,border-color .12s}
+.btn:hover{border-color:var(--muted)}
+.btn-primary{background:var(--accent);border-color:transparent;color:var(--accent-fg);font-weight:650}
+.btn-primary:hover{background:var(--accent);filter:brightness(1.07)}
+.row{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+
+/* forms */
+label{display:block;margin:12px 0 0;font-size:12.5px;font-weight:600;color:var(--fg-2)}
+input,select,textarea{display:block;width:100%;margin-top:5px;padding:8px 11px;
+  border:1px solid var(--line);border-radius:10px;background:var(--bg);
+  color:var(--fg);font:inherit;font-size:13.5px;outline:none}
+input{height:38px}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);
+  box-shadow:0 0 0 2px var(--accent-soft)}
+input::placeholder{color:var(--faint)}
+textarea{font-family:var(--code);font-size:12.5px;resize:vertical}
+
+/* write switches: 设置列表式行 + magpie 开关 */
+.switches{margin:10px 0 2px;border-top:1px solid var(--line)}
+.switch{display:flex;align-items:center;gap:12px;margin:0;padding:9px 2px;cursor:pointer;
+  border-bottom:1px solid var(--line);
+  font-family:var(--code);font-size:12.5px;font-weight:500;color:var(--fg-2)}
+.switch:hover{color:var(--fg)}
+.switch input{appearance:none;-webkit-appearance:none;order:2;margin-left:auto;flex:none;
+  width:40px;height:24px;padding:0;border:none;border-radius:999px;
+  background:var(--line);position:relative;cursor:pointer;transition:background .16s}
+.switch input::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;
+  border-radius:50%;background:var(--fg);transition:left .16s}
+.switch input:checked{background:var(--accent)}
+.switch input:checked::after{left:18px;background:var(--accent-fg)}
+.switch input:focus{box-shadow:0 0 0 2px var(--accent-soft)}
+@media(min-width:760px){
+  .switches{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+}
+
+/* tester + code */
+.tester{display:grid;grid-template-columns:210px 1fr auto;align-items:end;gap:12px}
+.tester label{margin-top:4px}
+pre{margin:14px 0 2px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;
+  background:var(--bg);color:var(--fg-2);white-space:pre-wrap;overflow:auto;max-height:360px;
+  font-family:var(--code);font-size:12.5px;line-height:1.6}
+
+@media(max-width:680px){
+  body{padding:14px 12px 22px}
+  .tester{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}
+}

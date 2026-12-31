@@ -1,0 +1,41 @@
+{
+  "name": "magpie-x",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "Magpie MCP 插件：安全门控的 X 只读与可选写工具",
+  "keywords": [
+    "magpie-plugin",
+    "magpie-page"
+  ],
+  "main": "index.mjs",
+  "files": [
+    "page",
+    "index.mjs",
+    "service.js",
+    "vendor",
+    "install.sh",
+    "README.md",
+    "LICENSE"
+  ],
+  "magpie": {
+    "name": "X",
+    "page": {
+      "title": "X",
+      "titles": {
+        "zh": "X",
+        "zh-TW": "X",
+        "en": "X"
+      },
+      "file": "page/index.html",
+      "service": {
+        "port": 34772,
+        "option": "port"
+      }
+    },
+    "options": {
+      "port": 34772
+    }
+  },
+  "license": "MIT"
+}

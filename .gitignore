@@ -1,0 +1,6 @@
+data/credentials.json
+data/config.json
+test/.tmp-*
+.venv/
+data/
+*.tar.gz

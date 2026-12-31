@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>X</title>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script>
+    // launcher 把 magpie 主题令牌放在 query 里带过来
+    for (const [k, v] of new URLSearchParams(location.search)) {
+      if (/^[a-z0-9-]+$/.test(k) && v.length < 200) document.documentElement.style.setProperty('--magpie-' + k, v);
+    }
+  </script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </div>
+      <div class="head-text">
+        <h1>X</h1>
+        <p>只读优先的 MCP 插件 · 写操作默认关闭</p>
+      </div>
+      <button id="refresh" class="btn">刷新状态</button>
+    </header>
+
+    <section class="grid">
+      <article class="card">
+        <h2>连接状态</h2>
+        <div id="status" class="status">正在读取…</div>
+        <p id="summary" class="muted"></p>
+        <div class="endpoint"><span>MCP 地址</span><code id="endpoint">尚不可用</code></div>
+      </article>
+
+      <article class="card">
+        <h2>Cookie 凭证</h2>
+        <p class="muted">在已登录 X 的浏览器里打开开发者工具 → 应用 → Cookie，复制下面两个值填进来。凭证仅在此表单提交时传输，保存后不会回显明文。</p>
+        <form id="credentials">
+          <label>auth_token<input name="auth_token" type="password" autocomplete="off" placeholder="粘贴 auth_token" required></label>
+          <label>ct0<input name="ct0" type="password" autocomplete="off" placeholder="粘贴 ct0" required></label>
+          <div class="row"><button type="submit" class="btn btn-primary">保存凭证</button><span id="credential-result" class="muted"></span></div>
+        </form>
+      </article>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>写工具开关</h2><span class="note">默认全关</span></div>
+      <p class="muted">关闭时工具不会出现在 agent 的工具列表里，直接调用也会被拒绝。打开哪个，才允许 agent 做哪个动作。</p>
+      <div id="writes" class="switches"></div>
+      <div class="row"><button id="save-config" class="btn btn-primary">保存开关</button><span id="save-result" class="muted"></span></div>
+    </section>
+
+    <section class="card">
+      <h2>只读测试台</h2>
+      <div class="tester">
+        <label>工具<select id="test-tool"><option value="search_tweets">search_tweets</option><option value="get_user_tweets">get_user_tweets</option><option value="get_trends">get_trends</option></select></label>
+        <label>参数 JSON<textarea id="test-args" rows="3">{ "query": "TrollStore", "count": 5 }</textarea></label>
+        <button id="run-test" class="btn btn-primary">执行只读调用</button>
+      </div>
+      <pre id="test-result">尚未执行</pre>
+    </section>
+
+    <section class="card">
+      <h2>Agent 接入</h2>
+      <p class="muted">配置支持 Streamable HTTP 风格 JSON-RPC 的 MCP 客户端：</p>
+      <pre id="agent-config"></pre>
+      <p class="muted">支持 initialize、notifications/initialized、tools/list、tools/call。工具列表受本页开关控制。</p>
+    </section>
+  </main>
+  <script src="app.js?v=4"></script>
+</body>
+</html>
